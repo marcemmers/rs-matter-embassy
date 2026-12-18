@@ -84,7 +84,7 @@ where
         buf: &'a mut Self::Buffer<'_>,
     ) -> impl Future<Output = Result<ControllerToHostPacket<'a>, Self::Error>>
     where
-        Buffer<'_>: 'a,
+        Self::Buffer<'_>: 'a,
     {
         self.0.read(buf)
     }
